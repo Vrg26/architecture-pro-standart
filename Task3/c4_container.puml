@@ -1,0 +1,94 @@
+@startuml c4_container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Диаграмма контейнеров C4 — Открытие депозитов\n(MVP + целевое состояние)\nДетализация: Интернет-банк, АБС, новые сервисы
+
+Person(client_ib, "Клиент ИБ", "Существующий клиент банка")
+Person(visitor, "Посетитель сайта", "Потенциальный новый клиент")
+Person(backoffice, "Менеджер\nбэк-офиса", "Обработка заявок (MVP)")
+Person(frontoffice, "Менеджер\nфронт-офиса", "Открытие в отделении\n(целевое)")
+Person(callcenter_mgr, "Менеджер\nкол-центра", "Обработка заявок\nс сайта")
+
+
+System_Boundary(ib_boundary, "Интернет-банк") {
+
+    Container(ib_core, "Ядро ИБ (монолит)", "ASP.NET MVC 4.5, .NET Framework 4.5", "Существующий функционал:\nплатежи, переводы, счета,\nавторизация, сессии")
+
+    Container(ib_deposit_ui, "Модуль «Депозиты» (UI)", "ASP.NET MVC 4.5", "НОВЫЙ: тонкий UI-слой.\nСтраницы просмотра депозитов,\nподачи заявки, статусов.\nВызывает Deposit Service API")
+
+    ContainerDb(ib_db, "MS SQL Server", "MS SQL", "БД ИБ: пользователи,\nсессии, данные платежей")
+}
+
+
+System_Boundary(abs_boundary, "АБС") {
+
+    Container(abs_client, "Desktop-клиент АБС", "Delphi", "UI для бэк-офиса\nи фронт-офиса.\nОбработка заявок,\nоткрытие депозитов")
+
+    Container(abs_plsql, "Бизнес-логика", "PL-SQL", "Логика банковских\nопераций: открытие\nсчетов, валидация,\nрасчёты")
+
+    ContainerDb(abs_db, "Oracle Database", "Oracle", "Мастер-данные (system of record):\nклиенты, счета, депозиты,\nкредиты, справочники")
+}
+
+
+System_Boundary(new_svc_boundary, "Новые сервисы (депозитная платформа)") {
+
+    Container(deposit_svc, "Deposit Service", "Java Spring Boot", "НОВЫЙ: бизнес-логика\nдепозитов. Управление\nзаявками, ставки,\nвалидация, СМС (OTP)")
+
+    ContainerDb(deposit_db, "PostgreSQL", "PostgreSQL", "БД Deposit Service:\nзаявки, статусы, ставки,\nпараметры продуктов")
+
+    Container(abs_gw, "ABS API Gateway", "Java Spring Boot", "НОВЫЙ: REST-фасад к АБС.\nТрансляция REST → PL-SQL.\nКэширование справочников")
+}
+
+
+Container(site, "Сайт банка", "PHP, React.js", "Страница депозитов,\nформа заявки для\nновых клиентов")
+
+Container(cc, "Система кол-центра", "Java Spring Boot, PostgrSQL", "Обработка обращений\nи заявок с сайта")
+
+Container(sms, "СМС-шлюз", "", "Отправка уведомлений\nи OTP-кодов")
+
+System_Ext(telecom, "Телеком-оператор", "Внешний провайдер СМС")
+
+
+Rel(client_ib, ib_core, "Авторизация,\nплатежи, счета", "HTTPS")
+Rel(client_ib, ib_deposit_ui, "Просмотр депозитов,\nподача заявки,\nстатусы", "HTTPS")
+Rel(visitor, site, "Просмотр депозитов,\nподача заявки", "HTTPS, TLS")
+Rel(backoffice, abs_client, "Обработка заявок\n(MVP)", "Desktop")
+Rel(frontoffice, abs_client, "Открытие депозита\n(целевое)", "Desktop")
+Rel(callcenter_mgr, cc, "Обработка заявок\nс сайта", "HTTPS")
+
+
+
+Rel(ib_core, ib_db, "Чтение/запись", "ODBC")
+Rel(ib_deposit_ui, ib_db, "Сессии пользователей", "ODBC")
+
+
+Rel(ib_deposit_ui, deposit_svc, "Заявки на депозит,\nставки, статусы", "REST API (HTTPS)")
+
+Rel_L(ib_core, abs_db, "Существующие операции\n(платежи, счета).\nНЕ используется для\nдепозитов", "Прямое подключение\nк БД Oracle")
+
+
+Rel(site, deposit_svc, "Заявки с сайта\n(ФИО, телефон)", "REST API (HTTPS, TLS)")
+
+
+Rel(deposit_svc, deposit_db, "Заявки, ставки,\nстатусы", "JDBC")
+
+Rel(deposit_svc, abs_gw, "Данные клиентов,\nсоздание задач (MVP),\nоткрытие депозитов (целевое)", "REST API")
+
+Rel(deposit_svc, cc, "Передача заявок\nс сайта", "REST API")
+
+Rel(deposit_svc, sms, "СМС-уведомления\nи OTP-коды", "API")
+
+
+Rel(abs_gw, abs_plsql, "Вызов процедур:\nоткрытие счетов,\nвалидация", "JDBC → PL-SQL")
+
+Rel(abs_gw, abs_db, "Чтение справочников,\nданных клиентов.\nКэширование", "JDBC (Oracle)")
+
+
+Rel(abs_client, abs_plsql, "Операции бэк-офиса\nи фронт-офиса", "SQL / PL-SQL")
+Rel(abs_plsql, abs_db, "Чтение/запись\nмастер-данных", "SQL")
+
+Rel(sms, telecom, "Отправка СМС", "API телеком-оператора")
+
+@enduml

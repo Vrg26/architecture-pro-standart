@@ -1,0 +1,62 @@
+@startuml c4_context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Диаграмма контекста C4 — Подача кредитной заявки онлайн\n(только компоненты, значимые для текущих изменений)
+
+
+Person(client_ib, "Клиент ИБ", "Существующий клиент банка.\nВидит предодобренные\nкредитные предложения.\nПодаёт быструю заявку")
+
+Person(visitor, "Посетитель сайта", "Потенциальный клиент.\nПодаёт заявку на кредит.\nМожет указать паспортные\nданные для скоринга")
+
+Person(frontoffice, "Менеджер\nфронт-офиса", "Продолжает работу\nс заявкой из онлайн-канала.\nПроводит идентификацию")
+
+Person(callcenter_mgr, "Менеджер\nкол-центра", "Обрабатывает заявки\nс сайта. Звонит клиенту\nс результатом")
+
+System(cas, "Credit Application\nService", "НОВЫЙ\nJava Spring Boot, PostgreSQL\n\nПредодобренные предложения.\nПриём и маршрутизация\nкредитных заявок.\nBatch-расчёт скоринга")
+
+System(lead_svc, "Lead Service", "НОВЫЙ\nJava Spring Boot, PostgreSQL\n\nЕдиная точка приёма\nзаявок с сайта.\nМаршрутизация в CAS\nи систему КЦ")
+
+
+System_Ext(ib, "Интернет-банк", "ASP.NET MVC 4.5, MS SQL\nДоработка: UI предодобренных\nпредложений + форма заявки")
+
+System_Ext(site, "Сайт банка", "PHP, React.js\nДоработка: форма заявки\nна кредит (ФИО, телефон,\nопционально паспорт)")
+
+System_Ext(pipeline, "Кредитный конвейер", "Camunda BPM, Oracle, Java\nДоработка: новый входной\nканал от CAS")
+
+System_Ext(scoring, "Система скоринга", "Python, Flask, PostgreSQL, ML\nДоработка: batch-endpoint,\nрежим скоринга по БКИ")
+
+System_Ext(abs_gw, "ABS API Gateway", "Java Spring Boot\n(из Task 3 ADR)\nДанные клиентов для\nпредодобренных предложений")
+
+System_Ext(abs, "АБС", "Delphi, Oracle, PL-SQL\nМастер-данные клиентов")
+
+System_Ext(cc, "Система кол-центра", "Java Spring Boot, PostgreSQL\nОбработка заявок с сайта")
+
+System_Ext(sms, "СМС-шлюз", "Уведомления и OTP-коды")
+
+System_Ext(bki, "БКИ", "Бюро кредитных историй\nВнешняя система, REST API")
+
+Rel(client_ib, ib, "Просмотр предложений,\nподача заявки", "HTTPS")
+Rel(visitor, site, "Заявка на кредит", "HTTPS, TLS")
+Rel(frontoffice, abs, "Продолжение заявки\nв отделении", "Desktop-клиент")
+Rel(callcenter_mgr, cc, "Обработка заявок,\nобратный звонок", "Web-интерфейс")
+
+Rel(ib, cas, "Предодобренные предложения,\nподача заявки", "REST API (HTTPS)")
+Rel(site, lead_svc, "Заявки с сайта", "REST API (HTTPS, TLS)")
+
+Rel(lead_svc, cas, "Кредитные заявки\nс сайта", "REST API")
+Rel(cas, lead_svc, "Callback: результат\nкредитной заявки", "REST API")
+
+Rel(cas, scoring, "Запрос скоринга:\nобычный, batch, по БКИ", "REST API")
+Rel(cas, pipeline, "Передача заявки\n(минуя пакетный обмен)", "Kafka")
+Rel(cas, abs_gw, "Данные клиентов\nдля предодобренных", "REST API")
+Rel(cas, sms, "СМС-уведомления", "API")
+Rel(lead_svc, cc, "Создание задач\nдля менеджеров", "REST API")
+Rel(lead_svc, sms, "Подтверждение приёма\nзаявки", "API")
+
+Rel(scoring, bki, "Запрос кредитной\nистории", "REST API")
+Rel(abs_gw, abs, "Данные клиентов", "JDBC → PL-SQL")
+Rel(pipeline, cas, "Callback: статус\nобработки заявки", "Kafka")
+
+@enduml

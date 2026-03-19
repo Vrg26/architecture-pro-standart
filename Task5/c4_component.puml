@@ -1,0 +1,86 @@
+@startuml c4_component
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Диаграмма компонентов C4 — Credit Application Service\n(фокус: предодобренные предложения и приём кредитных заявок)
+
+
+Container_Boundary(cas, "Credit Application Service (Java Spring Boot)") {
+
+    Component(offer_api, "Pre-Approved Offer\nAPI Controller", "Spring MVC REST", "GET /api/v1/offers/{clientId}\n— предодобренные предложения\nдля клиента ИБ")
+
+    Component(app_api, "Credit Application\nAPI Controller", "Spring MVC REST", "POST /api/v1/applications\n— подача заявки из ИБ\nPOST /api/v1/applications/site\n— заявка с сайта (от Lead Service)")
+
+    Component(callback_api, "Pipeline Status\nConsumer", "KafkaListener", "Consumer топика\npipeline-status-updates\n— callback от кредитного\nконвейера со статусом")
+
+    Component(offer_service, "Pre-Approved Offer\nService", "Spring Service", "Формирование предодобренных\nпредложений. Оркестрация\nночного batch-расчёта скоринга.\nКэширование результатов")
+
+    Component(app_service, "Application Processing\nService", "Spring Service", "Приём заявки: валидация,\nзапрос скоринга (обычный /\nупрощённый / по БКИ),\nпередача в конвейер")
+
+    Component(notification_svc, "Notification Service", "Spring Service", "Уведомление клиента:\nСМС при смене статуса.\nОтправка СМС-кода (2FA).\nCallback в Lead Service\nдля клиентов с сайта")
+
+    Component(scoring_client, "Scoring Client", "Spring WebClient", "Клиент системы скоринга.\nОбычный скоринг, batch,\nскоринг по БКИ.\nRetry, circuit breaker")
+
+    Component(pipeline_client, "Pipeline Client", "KafkaTemplate", "Клиент кредитного конвейера.\nПередача заявки напрямую\n(минуя пакетный обмен).\nProducer в топик credit-applications")
+
+    Component(abs_client, "ABS API Client", "Spring WebClient", "Клиент ABS API Gateway.\nДанные клиентов для\nпредодобренных предложений")
+
+    Component(lead_client, "Lead Service Client", "Spring WebClient", "Callback в Lead Service\nс результатом заявки\n(для клиентов с сайта)")
+
+    Component(sms_client, "SMS Gateway Client", "Spring WebClient", "Отправка СМС-уведомлений\nи OTP-кодов")
+
+    Component(repository, "Repository Layer", "Spring Data JPA", "Доступ к БД:\napplications, offers,\nscoring_results, statuses")
+
+    ComponentDb(db, "Credit App DB", "PostgreSQL", "Заявки, предодобренные\nпредложения, результаты\nскоринга, статусы,\nкоды подтверждения")
+}
+
+' ============================================================
+' ВНЕШНИЕ СИСТЕМЫ
+' ============================================================
+
+System_Ext(ib, "Интернет-банк", "ASP.NET MVC 4.5\nUI предодобренных предложений")
+
+System_Ext(lead_svc, "Lead Service", "Java Spring Boot\nМаршрутизатор заявок с сайта")
+
+System_Ext(scoring, "Система скоринга", "Python, Flask, ML\nОбычный / batch / по БКИ")
+
+System_Ext(pipeline, "Кредитный конвейер", "Camunda BPM\nОбработка заявок")
+
+System_Ext(abs_gw, "ABS API Gateway", "Java Spring Boot\nДанные клиентов из АБС")
+
+System_Ext(sms, "СМС-шлюз", "Уведомления")
+
+
+Rel(ib, offer_api, "GET предложений", "REST API (HTTPS)")
+Rel(ib, app_api, "POST заявка из ИБ", "REST API (HTTPS)")
+Rel(lead_svc, app_api, "POST заявка с сайта", "REST API (HTTPS)")
+Rel(pipeline, callback_api, "Callback: статус\nобработки", "Kafka")
+
+
+Rel(offer_api, offer_service, "Запрос предложений\nдля клиента")
+Rel(app_api, app_service, "Обработка заявки")
+Rel(callback_api, app_service, "Обновление статуса\nзаявки")
+
+Rel(offer_service, scoring_client, "Batch-запрос\nскоринга (ночь)")
+Rel(offer_service, abs_client, "Список клиентов\nдля batch-расчёта")
+Rel(offer_service, repository, "CRUD предложений")
+
+Rel(app_service, scoring_client, "Запрос скоринга:\nупрощённый / по БКИ")
+Rel(app_service, pipeline_client, "Передача заявки\nв конвейер")
+Rel(app_service, notification_svc, "Уведомление клиента")
+Rel(app_service, repository, "CRUD заявок")
+
+Rel(notification_svc, sms_client, "Отправка СМС")
+Rel(notification_svc, lead_client, "Callback для\nклиентов с сайта")
+
+Rel(repository, db, "JDBC")
+
+
+Rel(scoring_client, scoring, "REST API", "HTTPS")
+Rel(pipeline_client, pipeline, "Kafka", "credit-applications topic")
+Rel(abs_client, abs_gw, "REST API", "HTTPS")
+Rel(lead_client, lead_svc, "Callback", "REST API")
+Rel(sms_client, sms, "REST API", "HTTPS")
+
+@enduml

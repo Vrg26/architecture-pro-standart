@@ -1,0 +1,195 @@
+<mxfile host="app.diagrams.net" modified="2026-03-19T00:00:00.000Z" agent="Claude" version="24.0.0" type="device">
+  <diagram id="IT_Landscape" name="Карта IT-ландшафта (AS-IS)">
+    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== HEADER ROW ==================== -->
+        <mxCell id="h0" value="&lt;b&gt;Организационная структура /&lt;br&gt;Бизнес-возможности&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="h1" value="&lt;b&gt;Продажи&lt;br&gt;в отделениях&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472C4;fontColor=#ffffff;strokeColor=#2E5090;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="200" y="0" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" value="&lt;b&gt;Продажи через&lt;br&gt;кол-центр&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472C4;fontColor=#ffffff;strokeColor=#2E5090;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="380" y="0" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" value="&lt;b&gt;Онлайн-каналы&lt;br&gt;и уведомления&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472C4;fontColor=#ffffff;strokeColor=#2E5090;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="0" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="h4" value="&lt;b&gt;Обслуживание&lt;br&gt;депозитных&lt;br&gt;процессов&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472C4;fontColor=#ffffff;strokeColor=#2E5090;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="740" y="0" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="h5" value="&lt;b&gt;Обслуживание&lt;br&gt;кредитных&lt;br&gt;процессов&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472C4;fontColor=#ffffff;strokeColor=#2E5090;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="920" y="0" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="h6" value="&lt;b&gt;Учёт и&lt;br&gt;управление&lt;br&gt;договорами&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472C4;fontColor=#ffffff;strokeColor=#2E5090;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="0" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 1: Сеть отделений ==================== -->
+        <mxCell id="r1" value="&lt;b&gt;Сеть отделений&lt;/b&gt;&#xa;(фронт-офис, 500 чел., 50 отделений)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="0" y="80" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="&lt;b&gt;АБС&lt;/b&gt;&#xa;(десктоп-клиент Delphi, Oracle PL-SQL)&#xa;Приём заявок, открытие депозитов/кредитов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="205" y="85" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="&lt;b&gt;Сайт&lt;/b&gt;&#xa;(PHP + React.js, маркетинг)&#xa;&lt;b&gt;Интернет-банк&lt;/b&gt;&#xa;(ASP.NET MVC 4.5, MS SQL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="565" y="85" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="80" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="920" y="80" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="&lt;b&gt;АБС&lt;/b&gt;&#xa;Учёт договоров,&#xa;платежи, переводы" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1105" y="85" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 2: Кол-центр банка ==================== -->
+        <mxCell id="r2" value="&lt;b&gt;Кол-центр банка&lt;/b&gt;&#xa;(200 операторов)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="0" y="160" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="160" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="&lt;b&gt;Система кол-центра&lt;/b&gt;&#xa;(Java Spring Boot)&#xa;Приём обращений" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="385" y="165" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="560" y="160" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="160" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="920" y="160" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="160" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 3: Партнёрский кол-центр ==================== -->
+        <mxCell id="r3" value="&lt;b&gt;Партнёрский кол-центр&lt;/b&gt;&#xa;(100 чел.)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="0" y="240" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="&lt;b&gt;Система партн. кол-центра&lt;/b&gt;&#xa;(внешняя система,&#xa;скрипты звонков)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="385" y="245" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="560" y="240" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="240" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="920" y="240" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="240" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 4: Бэк-офис депозитов ==================== -->
+        <mxCell id="r4" value="&lt;b&gt;Бэк-офис&lt;br&gt;(депозиты)&lt;/b&gt;&#xa;(50 чел.)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="0" y="320" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="320" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="320" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="560" y="320" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" value="&lt;b&gt;АБС&lt;/b&gt;&#xa;(обработка заявок на депозиты)&#xa;&lt;b&gt;Excel&lt;/b&gt;&#xa;(расчёт ставок)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="745" y="325" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="920" y="320" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="320" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 5: Отдел кредитования ==================== -->
+        <mxCell id="r5" value="&lt;b&gt;Отдел кредитования&lt;/b&gt;&#xa;(50 чел.)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="0" y="400" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="400" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="400" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="560" y="400" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" value="&lt;b&gt;АБС&lt;/b&gt;&#xa;(анализ кредитного&#xa;риска для ставок)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="745" y="405" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" value="&lt;b&gt;Кредитный конвейер&lt;/b&gt;&#xa;(Camunda BPM, Oracle, Java)&#xa;&lt;b&gt;Система скоринга&lt;/b&gt;&#xa;(Python, Flask, PostgreSQL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="925" y="405" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="400" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 6: Внешние системы ==================== -->
+        <mxCell id="r6" value="&lt;b&gt;Внешние системы /&lt;br&gt;Партнёры&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="0" y="480" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="480" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="480" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" value="&lt;b&gt;СМС-шлюз&lt;/b&gt;&#xa;&lt;b&gt;Телеком-оператор&lt;/b&gt;&#xa;(отправка СМС)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="565" y="485" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="480" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" value="&lt;b&gt;БКИ&lt;/b&gt;&#xa;(Бюро кредитных историй,&#xa;REST API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="925" y="485" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="480" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LEGEND ==================== -->
+        <mxCell id="leg_title" value="&lt;b&gt;Легенда&lt;/b&gt;" style="text;html=1;fontSize=12;align=left;" vertex="1" parent="1">
+          <mxGeometry x="0" y="590" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="0" y="620" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1t" value="Внутренняя система банка" style="text;html=1;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="260" y="620" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2t" value="Внешняя система" style="text;html=1;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="300" y="620" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="620" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3t" value="Организационная единица" style="text;html=1;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="540" y="620" width="200" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

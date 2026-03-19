@@ -1,0 +1,43 @@
+@startuml c4_context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Диаграмма контекста C4 — Доступ кол-центров к депозитным ставкам\n(только компоненты, значимые для текущих изменений)
+
+Person(cc_operator, "Оператор\nкол-центра банка", "Консультирует клиентов\nпо телефону.\nНуждается в актуальных\nдепозитных ставках")
+
+Person(partner_operator, "Оператор\nпартнёрского КЦ", "Консультирует клиентов\nбанка по телефону.\nРаботает во внешней\nсистеме")
+
+Person(backoffice, "Менеджер\nбэк-офиса депозитов", "Ежедневно рассчитывает\nи обновляет депозитные\nставки")
+
+
+System(deposit_svc, "Deposit Service", "НОВЫЙ (из Task 3 ADR)\nJava Spring Boot, PostgreSQL\n\nЕдиный источник ставок.\nREST API для потребителей.\nЭкспорт файлов на SFTP")
+
+System_Ext(cc_system, "Система кол-центра", "Java Spring Boot, PostgreSQL\nReact.js (UI)\n\nДоработка: новый экран\n«Депозитные ставки»")
+
+System_Ext(sftp, "SFTP-сервер", "НОВЫЙ\nOpenSSH SFTP\n\nФайловый обмен\nс партнёрским КЦ")
+
+System_Ext(partner_cc, "Система\nпартнёрского КЦ", "Внешняя система.\nНе поддерживает API.\nПолучает файлы с SFTP")
+
+System_Ext(abs_gw, "ABS API Gateway", "НОВЫЙ (из Task 3 ADR)\nJava Spring Boot\n\nREST-фасад к АБС.\nСправочные данные ставок")
+
+System_Ext(abs, "АБС", "Delphi, Oracle, PL-SQL\nМастер-данные ставок\n(до миграции в Deposit Service)")
+
+System_Ext(ib, "Интернет-банк", "ASP.NET MVC 4.5\nТакже потребляет ставки\nчерез Deposit Service API")
+
+
+Rel(cc_operator, cc_system, "Просмотр ставок", "Web-интерфейс")
+Rel(partner_operator, partner_cc, "Просмотр ставок", "Внутренний UI партнёра")
+Rel(backoffice, deposit_svc, "Обновление ставок", "REST API POST /rates")
+
+Rel(cc_system, deposit_svc, "Получение актуальных ставок", "REST API GET /rates (HTTPS)")
+Rel(ib, deposit_svc, "Получение ставок для клиента", "REST API GET /rates (HTTPS)")
+
+Rel(deposit_svc, abs_gw, "Справочные данные\nставок из АБС", "REST API")
+Rel(abs_gw, abs, "Чтение данных", "JDBC → PL-SQL (Oracle)")
+
+Rel(deposit_svc, sftp, "Экспорт файла ставок\n(CSV, по расписанию)", "SFTP / SSH")
+Rel(partner_cc, sftp, "Загрузка файла ставок", "SFTP / SSH")
+
+@enduml

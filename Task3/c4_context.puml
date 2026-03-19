@@ -1,0 +1,51 @@
+@startuml c4_context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Диаграмма контекста C4 — Открытие депозитов\n(MVP + целевое состояние)
+
+
+Person(client_ib, "Клиент ИБ", "Существующий клиент банка.\nПросматривает депозиты,\nподаёт заявки через ИБ")
+Person(visitor, "Посетитель сайта", "Потенциальный новый клиент.\nПодаёт заявку на депозит\nчерез форму на сайте")
+Person(backoffice, "Менеджер\nбэк-офиса", "Обрабатывает заявки\nна депозиты в АБС (MVP)")
+Person(frontoffice, "Менеджер\nфронт-офиса", "Открывает депозит\nв отделении (целевое)")
+Person(callcenter_mgr, "Менеджер\nкол-центра", "Обрабатывает заявки\nс сайта, связывается\nс клиентом")
+
+
+System(deposit_svc, "Deposit Service", "НОВЫЙ\nJava Spring Boot, PostgreSQL\n\nБизнес-логика депозитов:\nуправление заявками, ставки,\nвалидация, СМС-уведомления")
+
+System(abs_gw, "ABS API Gateway", "НОВЫЙ\nJava Spring Boot\n\nREST-фасад к БД АБС.\nКэширование справочников.\nТрансляция REST → PL-SQL")
+
+
+System_Ext(ib, "Интернет-банк", "ASP.NET MVC 4.5, MS SQL\nМонолит ядра + новый\nUI-модуль «Депозиты»")
+
+System_Ext(abs, "АБС", "Delphi (desktop), Oracle, PL-SQL\nSystem of record:\nклиенты, счета, депозиты")
+
+System_Ext(site, "Сайт банка", "PHP, React.js\nСтраница депозитов,\nформа заявки")
+
+System_Ext(cc, "Система кол-центра", "Java Spring Boot, PostgreSQL\nОбработка обращений\nи заявок с сайта")
+
+System_Ext(sms, "СМС-шлюз", "Уведомления и OTP-коды\nклиентам банка")
+
+System_Ext(telecom, "Телеком-оператор", "Внешний провайдер\nСМС-сообщений")
+
+
+Rel(client_ib, ib, "Использует", "HTTPS")
+Rel(visitor, site, "Подаёт заявку", "HTTPS")
+Rel(backoffice, abs, "Обрабатывает заявки (MVP)", "Desktop-клиент Delphi")
+Rel(frontoffice, abs, "Открывает депозит (целевое)", "Desktop-клиент Delphi")
+Rel(callcenter_mgr, cc, "Обрабатывает заявки с сайта", "Web-интерфейс")
+
+
+Rel(ib, deposit_svc, "Заявки, ставки, статусы", "REST API (HTTPS)")
+Rel(site, deposit_svc, "Заявки с сайта", "REST API (HTTPS, TLS)")
+Rel(deposit_svc, abs_gw, "Данные клиентов,\nоткрытие депозитов,\nсоздание задач", "REST API")
+Rel(abs_gw, abs, "Чтение/запись данных", "JDBC → PL-SQL (Oracle)")
+Rel(deposit_svc, cc, "Передача заявок с сайта", "REST API")
+Rel(deposit_svc, sms, "СМС-уведомления и OTP", "API")
+Rel(sms, telecom, "Отправка СМС", "API телеком-оператора")
+
+Rel(ib, abs, "Существующие операции\n(платежи, счета)", "Прямое подключение\nк БД Oracle")
+
+@enduml

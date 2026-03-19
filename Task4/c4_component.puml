@@ -1,0 +1,51 @@
+@startuml c4_component
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Диаграмма компонентов C4 — Deposit Service\n(фокус: управление ставками и экспорт)
+
+Container_Boundary(deposit_svc, "Deposit Service (Java Spring Boot)") {
+
+    Component(rate_api, "Rate API Controller", "Spring MVC REST", "GET /api/v1/rates — актуальные ставки\nPOST /api/v1/rates — обновление ставок\nGET /api/v1/products — каталог продуктов")
+
+    Component(rate_service, "Rate Service", "Spring Service", "Бизнес-логика управления ставками:\nвалидация, CRUD, кэширование\n(in-memory cache, TTL 5 мин)")
+
+    Component(rate_export, "Rate Export Service", "Spring Scheduled", "Формирование CSV-файла\nсо ставками и загрузка\nна SFTP-сервер.\nЗапуск по расписанию\nили по триггеру обновления")
+
+    Component(sftp_client, "SFTP Client", "JSch / Apache Commons VFS", "Подключение к SFTP-серверу\nпо SSH-ключу.\nЗагрузка файлов.\nRetry при сбоях")
+
+    Component(abs_client, "ABS API Client", "Spring WebClient", "Получение справочных данных\nставок из АБС через\nABS API Gateway")
+
+    Component(rate_repo, "Rate Repository", "Spring Data JPA", "Доступ к БД:\ndeposit_rates,\ndeposit_products,\nrate_history")
+
+    ComponentDb(db, "Deposit DB", "PostgreSQL", "Ставки, продукты,\nистория изменений,\nзаявки, статусы")
+}
+
+
+System_Ext(cc_system, "Система кол-центра", "Java Spring Boot, React.js\nНовый экран «Депозитные ставки»")
+
+System_Ext(ib, "Интернет-банк", "ASP.NET MVC 4.5\nМодуль «Депозиты»")
+
+System_Ext(abs_gw, "ABS API Gateway", "Java Spring Boot\nREST-фасад к АБС")
+
+System_Ext(sftp_server, "SFTP-сервер", "OpenSSH SFTP\nФайловый обмен")
+
+System_Ext(partner_cc, "Система партнёрского КЦ", "Внешняя система\nЗабирает CSV с SFTP")
+
+Rel(cc_system, rate_api, "GET /rates", "REST API (HTTPS)")
+Rel(ib, rate_api, "GET /rates, /products", "REST API (HTTPS)")
+
+Rel(rate_api, rate_service, "Вызов бизнес-логики\nставок")
+Rel(rate_service, rate_repo, "CRUD ставок\nи продуктов")
+Rel(rate_service, abs_client, "Синхронизация\nставок из АБС")
+Rel(rate_export, rate_service, "Получение\nактуальных ставок")
+Rel(rate_export, sftp_client, "Формирование CSV +\nзагрузка на SFTP")
+Rel(rate_repo, db, "JDBC")
+
+Rel(abs_client, abs_gw, "REST API", "HTTPS")
+Rel(sftp_client, sftp_server, "Upload CSV", "SFTP / SSH")
+
+Rel(partner_cc, sftp_server, "Download CSV", "SFTP / SSH")
+
+@enduml
